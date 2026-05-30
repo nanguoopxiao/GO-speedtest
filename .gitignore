@@ -1,0 +1,26 @@
+# 本地敏感配置
+.env
+*.env
+!config.example.env
+results/idObfuscation_salt.php
+backend/getIP_serverLocation.php
+
+# 构建产物和运行时文件
+bin/
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+coverage.out
+*.coverprofile
+*.log
+
+# 旧项目素材或本地临时素材
+.logo/
+
+# 编辑器和系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

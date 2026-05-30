@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.PublicName}} - 管理后台</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1>管理后台</h1>
+        <p>最近结果和排行榜</p>
+      </div>
+      <div class="actions"><a class="button secondary" href="/">返回测速</a></div>
+    </header>
+
+    <section class="workspace">
+      <div class="panel">
+        <h2>最近 100 条</h2>
+        {{template "adminTable" .Latest}}
+      </div>
+      <div class="panel">
+        <h2>最近 7 天排行</h2>
+        {{template "adminTable" .TopWeek}}
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:24px">
+      <h2>历史排行</h2>
+      {{template "adminTable" .TopAll}}
+    </section>
+  </main>
+</body>
+</html>
+
+{{define "adminTable"}}
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>ID</th><th>时间</th><th>IP</th><th>下载</th><th>上传</th><th>UA</th></tr></thead>
+    <tbody>
+      {{range .}}
+      <tr>
+        <td><a href="/result/{{.PublicID}}">{{.PublicID}}</a></td>
+        <td>{{formatTime .CreatedAt}}</td>
+        <td>{{.ClientIP}}</td>
+        <td>{{formatSpeed .DownloadMbps}} Mbps</td>
+        <td>{{formatSpeed .UploadMbps}} Mbps</td>
+        <td>{{.UserAgent}}</td>
+      </tr>
+      {{else}}
+      <tr><td colspan="6">暂无数据</td></tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>
+{{end}}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.PublicName}}</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/speedtest.js"></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1>{{.PublicName}}</h1>
+        {{if .PublicOrg}}<p>{{.PublicOrg}}</p>{{end}}
+      </div>
+      <div class="actions">
+        <span id="statusText">待开始</span>
+        <button id="startButton" class="button" type="button">开始测速</button>
+        <a id="resultLink" class="button secondary" hidden>查看结果</a>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <div class="panel">
+        <h2>实时测速</h2>
+        <div class="metrics">
+          <div class="metric">
+            <label>下载速度</label>
+            <strong id="downloadValue">0.00</strong><span class="unit">Mbps</span>
+            <div class="progress-track"><div id="downloadProgress" class="progress-fill"></div></div>
+          </div>
+          <div class="metric">
+            <label>上传速度</label>
+            <strong id="uploadValue">0.00</strong><span class="unit">Mbps</span>
+            <div class="progress-track"><div id="uploadProgress" class="progress-fill"></div></div>
+          </div>
+          <div class="metric">
+            <label>网络延迟</label>
+            <strong id="pingValue">0.00</strong><span class="unit">ms</span>
+            <div class="progress-track"><div id="pingProgress" class="progress-fill"></div></div>
+          </div>
+          <div class="metric">
+            <label>延迟抖动</label>
+            <strong id="jitterValue">0.00</strong><span class="unit">ms</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <h2>连接信息</h2>
+        <div class="summary-list">
+          <div class="summary-item"><span>客户端地址</span><strong id="clientIp">-</strong></div>
+          <div class="summary-item"><span>结果存储</span><strong>{{if .HasStorage}}已启用{{else}}未配置{{end}}</strong></div>
+        </div>
+        <h2 style="margin-top:22px">近期结果</h2>
+        <div id="latestResults" class="summary-list"></div>
+        <p class="privacy">测试完成后会保存测试时间、测速结果、客户端地址、浏览器信息和必要的诊断字段，用于结果查询、排行和运维分析。</p>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>

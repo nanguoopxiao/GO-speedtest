@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.PublicName}} - 测速结果</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1>测速结果</h1>
+        <p>结果 ID：{{.Result.PublicID}} · {{formatTime .Result.CreatedAt}}</p>
+      </div>
+      <div class="actions">
+        <a class="button secondary" href="/">重新测速</a>
+        <a class="button secondary" href="/api/v1/results/{{.Result.PublicID}}">JSON</a>
+      </div>
+    </header>
+
+    <section class="panel" style="margin-top:24px">
+      <div class="result-grid">
+        <div class="metric"><label>下载速度</label><strong>{{formatSpeed .Result.DownloadMbps}}</strong><span class="unit">Mbps</span></div>
+        <div class="metric"><label>上传速度</label><strong>{{formatSpeed .Result.UploadMbps}}</strong><span class="unit">Mbps</span></div>
+        <div class="metric"><label>网络延迟</label><strong>{{formatMS .Result.PingMs}}</strong><span class="unit">ms</span></div>
+        <div class="metric"><label>延迟抖动</label><strong>{{formatMS .Result.JitterMs}}</strong><span class="unit">ms</span></div>
+      </div>
+      <div class="summary-list" style="margin-top:16px">
+        <div class="summary-item"><span>客户端地址</span><strong>{{.Result.ClientIP}}</strong></div>
+        <div class="summary-item"><span>下载排行</span><strong>{{percent .Rank.DownloadRank .Rank.Total}}</strong></div>
+        <div class="summary-item"><span>上传排行</span><strong>{{percent .Rank.UploadRank .Rank.Total}}</strong></div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel">
+        <h2>近期测速信息</h2>
+        {{template "resultTable" .Latest}}
+      </div>
+      <div class="panel">
+        <h2>最近 7 天下载排行</h2>
+        {{template "resultTable" .TopWeek}}
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:24px">
+      <h2>历史下载排行</h2>
+      {{template "resultTable" .TopAll}}
+    </section>
+  </main>
+</body>
+</html>
+
+{{define "resultTable"}}
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>时间</th><th>IP</th><th>下载</th><th>上传</th><th>延迟</th></tr></thead>
+    <tbody>
+      {{range .}}
+      <tr>
+        <td><a href="/result/{{.PublicID}}">{{formatTime .CreatedAt}}</a></td>
+        <td>{{.ClientIP}}</td>
+        <td>{{formatSpeed .DownloadMbps}} Mbps</td>
+        <td>{{formatSpeed .UploadMbps}} Mbps</td>
+        <td>{{formatMS .PingMs}} ms</td>
+      </tr>
+      {{else}}
+      <tr><td colspan="5">暂无数据</td></tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>
+{{end}}
